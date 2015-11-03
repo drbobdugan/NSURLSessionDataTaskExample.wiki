@@ -31,7 +31,7 @@ The xcode project should be imported into xcode and can be run from xcode (lots 
 - `State`: Ready, Uploading
 - `Upload%`: percent of file uploaded (0-100)
 - `Time(s)`: time elapsed since `Start Data Task` button pressed
-- `Start Data Task Upload`: begins data task
+- `Start Data Task`: begins data task
 
 Once the `Start Data Task` button is pressed an data task runs in the application's **foreground**.  The data task sends an HTTP POST request to the server to upload a large block of data (~11MB).  While the application is in foreground -> periodically updates upload status via `NSURLSessionTaskDelegate -> URLSession:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:`
 
