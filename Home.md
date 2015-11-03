@@ -47,7 +47,7 @@ I **deliberately** created initialized `NSURLSessionConfiguration` for a backgro
 - iOS begins to send TCP RST packets to the server to close the socket connection between the application and the server
 - iOS application waits in a suspended state
 
-<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/Wireshark.png"/>
+<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionDataTaskExample/Wireshark.png"/>
 
 When the application is brought to the foreground again, the data task upload is cancelled and the delegate method `NSURLSessionDelegate -> URLSession:task:didCompleteWithError:` is invoked:
 
