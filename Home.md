@@ -42,7 +42,7 @@ When you see the HTTP Response (200) and fin,ack (from the upload task running o
 
 ### NSURLSessionDataTask as a background task
 
-I **deliberately** created the `NSURLSessionConfiguration` with a background.  According to the iOS documentation  an NSURLSessionDataTask is not supported as a background task.  The application will upload the data correctly as long as it is not placed in the background.  If the application is placed in the background and suspended (e.g. press the home button and swipe to another application):
+I **deliberately** created initialized `NSURLSessionConfiguration` for a background task.  According to the iOS documentation an `NSURLSessionDataTask` is not supported as a background task.  The application will upload the data correctly as long as it is not placed in the background.  If the application is placed in the background and suspended (e.g. press the home button and swipe to another application):
 - iOS continues to send data to the server for a period of time
 - iOS begins to send TCP RST packets to the server to close the socket connection between the application and the server
 - iOS application waits in a suspended state
