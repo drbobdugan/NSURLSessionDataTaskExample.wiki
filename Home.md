@@ -24,7 +24,7 @@ END read.
 
 The xcode project should be imported into xcode and can be run from xcode (lots of good debugging feedback) or standalone after deployed to an iOS device. After downloading, building, deploying, and running the project you will see a simple UI:
 
-<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionDataTaskExample/NSURLSessionDataTaskScreenshot.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionDataTaskExample/NSURLSessionDataTaskExampleScreenshot.png" height=500/>
 
 - `Domain/IP`: enter the domain name or IP address of the web server you will upload the file to
 - `Port`: the port that the web server is listening to
