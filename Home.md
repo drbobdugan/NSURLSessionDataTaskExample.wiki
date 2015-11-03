@@ -40,15 +40,16 @@ To get feedback about the data task upload you can use a network proxy via OSX t
 
 When you see the HTTP Response (200) and fin,ack (from the upload task running on the ios device) appear in the Wireshark capture the data task upload is complete.
 
-### Attempting to make NSURLSessionDataTask a background task
+### NSURLSessionDataTask as a background task
 
-I **deliberately** created the NSURLSessionConfiguration as a background configuration to understand what happens when a NSURLSessionDataTask is placed in the background.  According to the iOS documentation this is not a supported background task.  If the application is placed in the background and suspended (e.g. press the home button and swipe to another application):
+I **deliberately** created the `NSURLSessionConfiguration` with a background.  According to the iOS documentation  an NSURLSessionDataTask is not supported as a background task.  The application will upload the data correctly as long as it is not placed in the background.  If the application is placed in the background and suspended (e.g. press the home button and swipe to another application):
 - iOS continues to send data to the server for a period of time
 - iOS begins to send TCP RST packets to the server to close the socket connection between the application and the server
+- iOS application waits in a suspended state
 
 <img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionUploadTaskExample/Wireshark.png"/>
 
-When the application is brought to the foreground again, the upload task is cancelled and the delegate method `NSURLSessionDelegate -> URLSession:task:didCompleteWithError:` is invoked with an error:
+When the application is brought to the foreground again, the data task upload is cancelled and the delegate method `NSURLSessionDelegate -> URLSession:task:didCompleteWithError:` is invoked:
 
 <pre>
 2015-11-02 17:40:16.647 NSURLSessionDataTaskExample[282:16007] -[ViewController URLSession:task:didCompleteWithError:] http://10.157.239.129:42001 failed: Error Domain=NSURLErrorDomain Code=-997 "Lost connection to background transfer service" UserInfo=0x176985e0 {NSErrorFailingURLKey=http://10.157.239.129:42001/, NSErrorFailingURLStringKey=http://10.157.239.129:42001/, NSLocalizedDescription=Lost connection to background transfer service}
